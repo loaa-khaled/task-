@@ -1,0 +1,193 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background-color: #fff9fa;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* --- Layout Grid --- */
+.dashboard-grid {
+  width: 100%;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+}
+
+.main-display-panel {
+  background: #ffffff;
+  border: 1.5px dashed #ffa6b9;
+  border-radius: 30px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(255, 166, 185, 0.1);
+  display: flex;
+  align-items: center;
+}
+
+.side-widgets-column {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.widget-box, .panel-section {
+  background: #ffffff;
+  border: 1.5px dashed #ffa6b9;
+  border-radius: 30px;
+  padding: 30px;
+  min-height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.clock-theme-box {
+  background: linear-gradient(135deg, #fff5f6, #ffe3e8);
+}
+
+/* --- Cards Styling --- */
+.cards-sub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+.full-image-card {
+  position: relative;
+  height: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid #3a2a2c;
+  box-shadow: 6px 6px 0px #3a2a2c;
+  cursor: pointer;
+}
+
+.full-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(58, 42, 44, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: scale(0.8); /* تأثير الظهور من المنتصف */
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.overlay-text {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: 2px solid #ffffff;
+  padding: 10px 20px;
+  border-radius: 50px;
+  text-transform: uppercase;
+}
+
+/* --- Hover Effects --- */
+.full-image-card:hover img {
+  transform: scale(1.1);
+}
+
+.full-image-card:hover .image-overlay {
+  opacity: 1;
+  transform: scale(1); /* يطلع لقدام */
+}
+
+/* --- Clock Styling --- */
+.minimal-analog-clock {
+  width: 140px; height: 140px;
+  background: white; border: 3px solid #3a2a2c;
+  border-radius: 50%; position: relative;
+}
+
+.center-axis-pin {
+  width: 8px; height: 8px; background: #3a2a2c;
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); border-radius: 50%; z-index: 10;
+}
+
+.needle { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; }
+.hr-needle { width: 4px; height: 38px; background: #3a2a2c; margin-left: -2px; animation: clockSpin 43200s linear infinite; }
+.mn-needle { width: 2.5px; height: 52px; background: #ff708a; margin-left: -1.25px; animation: clockSpin 3600s linear infinite; }
+.sc-needle { width: 1px; height: 58px; background: #ffa6b9; margin-left: -0.5px; animation: clockSpin 60s linear infinite; }
+
+@keyframes clockSpin { to { transform: rotate(360deg); } }
+
+.dial-dot { position: absolute; background: #ff708a; width: 5px; height: 5px; border-radius: 50%; }
+.dot-12 { top: 6px; left: 50%; transform: translateX(-50%); }
+.dot-6  { bottom: 6px; left: 50%; transform: translateX(-50%); }
+.dot-3  { right: 6px; top: 50%; transform: translateY(-50%); }
+.dot-9  { left: 6px; top: 50%; transform: translateY(-50%); }
+
+/* --- Loading Animation (لم يتم تغييرها) --- */
+.circular-loader-workspace {
+  max-width: 200px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  padding: 30px 0;
+}
+
+.icecream-avatar {
+  font-size: 42px;
+  position: relative;
+  z-index: 2;
+  animation: avatarBounce 1.5s infinite ease-in-out;
+}
+
+.loading-ring-spinner {
+  width: 90px;
+  height: 90px;
+  border: 4px solid #fff0f2;
+  border-top: 4px solid #ff708a;
+  border-radius: 50%;
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  margin-left: -45px;
+  z-index: 1;
+  animation: spinRing 1.2s infinite linear;
+}
+
+.spinner-text {
+  font-size: 15px;
+  font-weight: bold;
+  color: #ff708a;
+  letter-spacing: 2px;
+  margin-top: 25px;
+}
+
+.spinner-text span {
+  display: inline-block;
+  animation: dotWave 1.2s infinite both;
+}
+
+@keyframes avatarBounce { 
+  0%, 100% { transform: translateY(0); } 
+  50% { transform: translateY(-12px); } }
+@keyframes spinRing { to 
+  { transform: rotate(360deg); } }
+@keyframes dotWave {
+   0%, 80%, 100% { opacity: 0.3; }
+    40% { opacity: 1; } }
